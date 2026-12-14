@@ -1,6 +1,6 @@
 [project]
 name = "factsimod"
-version = "0.20.0"
+version = "0.20.1"
 description = "Factory-floor discrete-event simulation in Python: layout editor, SimPy engine, event log and animated replay"
 requires-python = ">=3.11"
 dependencies = [
