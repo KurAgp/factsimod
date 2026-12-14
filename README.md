@@ -70,5 +70,9 @@ Green = busy, grey = idle; people are drawn with hard hats, parts as small boxes
 Parts of the code and documentation were developed with the assistance of
 Claude (Anthropic), an AI coding assistant.
 
+## Citation
+If you use factsimod in your work, please cite it via Zenodo:
+[https://doi.org/10.5281/zenodo.25178417](https://doi.org/10.5281/zenodo.25178417)
+
 ## License
 GNU Affero General Public License v3.0 (see `LICENSE`).
