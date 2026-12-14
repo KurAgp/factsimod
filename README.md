@@ -3,6 +3,8 @@
 2.5D digital twin of a factory floor: discrete-event simulation (SimPy), layout
 editing and animated replay in the browser (NiceGUI), all in Python.
 
+![factsimod: animated replay of a factory floor with machines, workers and a forklift](docs/factsimod.png)
+
 ## Quick start
 ```bash
 pip install -e ".[dev]"
