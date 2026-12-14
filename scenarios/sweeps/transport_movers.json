@@ -1,0 +1,14 @@
+{
+  "_about": "Example sweep on the synthetic transport_line demo: handlers x forklifts x handling time, 5 replications. Run: factsimod-sweep scenarios/transport_line.json scenarios/sweeps/transport_movers.json",
+  "grid": {
+    "movers.H.count": [1, 2, 3],
+    "movers.FL.count": [1, 2],
+    "transport.*.handling": [0.5, 1.0]
+  },
+  "reps": 5,
+  "criteria": [
+    "transport.legs.*.wait_mover_p95 < 30"
+  ],
+  "cost": {"movers.H.count": 50, "movers.FL.count": 100, "transport.*.handling": 0},
+  "kpis": ["throughput", "transport.total_min", "transport.movers.*.loaded_share"]
+}

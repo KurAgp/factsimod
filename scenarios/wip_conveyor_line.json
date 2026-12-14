@@ -1,0 +1,301 @@
+{
+  "name": "wip_conveyor_line",
+  "layout": {
+    "width": 40.0,
+    "height": 25.0,
+    "cell": 0.5,
+    "obstacles": [
+      {
+        "x": 19.5,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 8.0
+      }
+    ],
+    "wip_areas": [
+      {
+        "id": "WIP-PACK",
+        "x": 26.5,
+        "y": 15.0,
+        "w": 3.5,
+        "h": 2.1,
+        "capacity": null,
+        "machines": [
+          "PACK-1"
+        ],
+        "color": "#7cb342"
+      },
+      {
+        "id": "WIP-SEW",
+        "x": 13.5,
+        "y": 19.5,
+        "w": 3.5,
+        "h": 2.1,
+        "capacity": 6,
+        "machines": [
+          "SEW-1"
+        ],
+        "color": "#26a69a"
+      }
+    ],
+    "conveyors": [
+      {
+        "id": "BELT-B",
+        "start": "CUT-2",
+        "end": "PACK-1",
+        "speed": 12.0,
+        "capacity": 8,
+        "points": [
+          [
+            8.0,
+            6.75
+          ],
+          [
+            11.0,
+            6.75
+          ],
+          [
+            11.0,
+            11.5
+          ],
+          [
+            29.5,
+            11.5
+          ]
+        ],
+        "width": 0.6
+      }
+    ]
+  },
+  "machine_types": [
+    {
+      "id": "CUT",
+      "w": 2.5,
+      "h": 1.5,
+      "color": "#5b8def",
+      "height": 1.2
+    },
+    {
+      "id": "SEW",
+      "w": 2.0,
+      "h": 1.5,
+      "color": "#8e6bd1",
+      "height": 1.2
+    },
+    {
+      "id": "PACK",
+      "w": 3.0,
+      "h": 2.0,
+      "color": "#e07a5f",
+      "height": 1.2
+    }
+  ],
+  "machines": [
+    {
+      "id": "CUT-1",
+      "type": "CUT",
+      "x": 8.0,
+      "y": 17.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "tri",
+        "a": 3.0,
+        "b": 4.0,
+        "c": 6.0
+      },
+      "setup_time": null,
+      "mtbf": {
+        "kind": "exp",
+        "a": 90.0,
+        "b": null,
+        "c": null
+      },
+      "mttr": {
+        "kind": "tri",
+        "a": 5.0,
+        "b": 8.0,
+        "c": 15.0
+      },
+      "capacity": 1,
+      "queue_capacity": null
+    },
+    {
+      "id": "CUT-2",
+      "type": "CUT",
+      "x": 8.0,
+      "y": 8.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "tri",
+        "a": 3.0,
+        "b": 4.0,
+        "c": 6.0
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": null
+    },
+    {
+      "id": "SEW-1",
+      "type": "SEW",
+      "x": 18.0,
+      "y": 17.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "normal",
+        "a": 5.0,
+        "b": 1.0,
+        "c": null
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": 3
+    },
+    {
+      "id": "SEW-2",
+      "type": "SEW",
+      "x": 24.0,
+      "y": 10.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "normal",
+        "a": 5.0,
+        "b": 1.0,
+        "c": null
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": 3
+    },
+    {
+      "id": "PACK-1",
+      "type": "PACK",
+      "x": 32.0,
+      "y": 13.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "uniform",
+        "a": 2.0,
+        "b": 3.0,
+        "c": null
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": 3
+    }
+  ],
+  "buffers": [
+    {
+      "id": "B1",
+      "x": 13.0,
+      "y": 13.0,
+      "capacity": 20
+    },
+    {
+      "id": "B2",
+      "x": 28.0,
+      "y": 13.0,
+      "capacity": 20
+    }
+  ],
+  "workers": [
+    {
+      "id": "SEWOP",
+      "skill": "sew",
+      "count": 2,
+      "speed": 60.0,
+      "home_x": 21.0,
+      "home_y": 21.0
+    },
+    {
+      "id": "PACKER",
+      "skill": "pack",
+      "count": 1,
+      "speed": 60.0,
+      "home_x": 32.0,
+      "home_y": 19.0
+    }
+  ],
+  "products": [
+    {
+      "id": "A",
+      "routing": [
+        {
+          "machine_type": "CUT",
+          "skill": null
+        },
+        {
+          "machine_type": "SEW",
+          "skill": "sew"
+        },
+        {
+          "machine_type": "PACK",
+          "skill": "pack"
+        }
+      ],
+      "color": "#f2a541"
+    },
+    {
+      "id": "B",
+      "routing": [
+        {
+          "machine_type": "CUT",
+          "skill": null
+        },
+        {
+          "machine_type": "PACK",
+          "skill": "pack"
+        }
+      ],
+      "color": "#2ec4b6"
+    }
+  ],
+  "arrivals": [
+    {
+      "product": "A",
+      "interarrival": {
+        "kind": "exp",
+        "a": 4.0,
+        "b": null,
+        "c": null
+      },
+      "quantity": null,
+      "source_x": 1.5,
+      "source_y": 12.5
+    },
+    {
+      "product": "B",
+      "interarrival": {
+        "kind": "exp",
+        "a": 8.0,
+        "b": null,
+        "c": null
+      },
+      "quantity": null,
+      "source_x": 1.5,
+      "source_y": 12.5
+    }
+  ],
+  "run": {
+    "horizon": 480.0,
+    "warmup": 60.0,
+    "seed": 42,
+    "replications": 5,
+    "part_speed": 30.0,
+    "sink_x": 38.5,
+    "sink_y": 12.5
+  }
+}

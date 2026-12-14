@@ -1,0 +1,74 @@
+{
+  "name": "mm1",
+  "layout": {
+    "width": 10.0,
+    "height": 10.0,
+    "cell": 0.5,
+    "obstacles": []
+  },
+  "machine_types": [
+    {
+      "id": "S",
+      "w": 1.0,
+      "h": 1.0,
+      "color": "#5b8def"
+    }
+  ],
+  "machines": [
+    {
+      "id": "S1",
+      "type": "S",
+      "x": 5.0,
+      "y": 5.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "exp",
+        "a": 0.8,
+        "b": null,
+        "c": null
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1
+    }
+  ],
+  "buffers": [],
+  "workers": [],
+  "products": [
+    {
+      "id": "X",
+      "routing": [
+        {
+          "machine_type": "S",
+          "skill": null
+        }
+      ],
+      "color": "#f2a541"
+    }
+  ],
+  "arrivals": [
+    {
+      "product": "X",
+      "interarrival": {
+        "kind": "exp",
+        "a": 1.0,
+        "b": null,
+        "c": null
+      },
+      "quantity": null,
+      "source_x": 5.0,
+      "source_y": 4.0
+    }
+  ],
+  "run": {
+    "horizon": 200000.0,
+    "warmup": 1000.0,
+    "seed": 1,
+    "replications": 1,
+    "part_speed": 1000000000.0,
+    "sink_x": 5.0,
+    "sink_y": 4.0
+  }
+}

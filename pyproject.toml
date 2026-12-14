@@ -1,0 +1,37 @@
+[project]
+name = "factsimod"
+version = "0.20.0"
+description = "Factory-floor discrete-event simulation in Python: layout editor, SimPy engine, event log and animated replay"
+requires-python = ">=3.11"
+dependencies = [
+  "simpy>=4.1",
+  "pydantic>=2.6",
+  "networkx>=3.2",
+  "pandas>=2.1",
+  "openpyxl>=3.1",
+  "nicegui>=2.0",
+  "plotly>=5.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+factsimod-ui = "factsimod.ui.app:main"
+factsimod-run = "factsimod.cli:main"
+factsimod-template = "factsimod.scenario.excel_io:main"
+factsimod-sweep = "factsimod.analytics.sweep:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/factsimod"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

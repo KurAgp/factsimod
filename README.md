@@ -28,7 +28,6 @@ Green = busy, grey = idle; people are drawn with hard hats, parts as small boxes
 | `scenarios/` | `toy_line.json` (5 machines, 3 workers, 2 products), `wip_conveyor_line.json` (+ WIP areas, belt), `assembly_line.json` (split + 6-to-1 kit), `transport_line.json` (batches, operator / handler / forklift), `mm1_benchmark.json`, `sweeps/transport_movers.json` |
 | `tests/` | schema, layout, engine features, replay, KPI and analytical benchmark tests |
 | `docs/` | **program documentation** (`program_documentation.md`: use, workflows, every module), architecture, event-log spec, scenario schema, design notes on assembly and material handling |
-| `.claude/skills/`, `CLAUDE.md` | instructions for AI coding assistants working on the code |
 
 ## Features
 - **Machines and processes:** time distributions (constant, exponential, uniform, triangular, normal,

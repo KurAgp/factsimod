@@ -1,0 +1,293 @@
+{
+  "name": "assembly_line",
+  "layout": {
+    "width": 36.0,
+    "height": 18.0,
+    "cell": 0.5,
+    "obstacles": [
+      {
+        "x": 19.5,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 6.0
+      }
+    ],
+    "wip_areas": [
+      {
+        "id": "WIP-PACK",
+        "x": 22.0,
+        "y": 3.0,
+        "w": 4.2,
+        "h": 2.1,
+        "capacity": null,
+        "machines": [
+          "PACK-1"
+        ],
+        "color": "#26a69a"
+      }
+    ],
+    "conveyors": [
+      {
+        "id": "BELT-1",
+        "start": "PACK-1",
+        "end": "SINK",
+        "speed": 20.0,
+        "capacity": null,
+        "points": [],
+        "width": 0.6
+      }
+    ]
+  },
+  "machine_types": [
+    {
+      "id": "CUT",
+      "w": 2.5,
+      "h": 1.5,
+      "color": "#5b8def",
+      "height": 1.2
+    },
+    {
+      "id": "SEW",
+      "w": 2.0,
+      "h": 1.5,
+      "color": "#8e6bd1",
+      "height": 1.2
+    },
+    {
+      "id": "PRINT",
+      "w": 1.5,
+      "h": 1.2,
+      "color": "#43a047",
+      "height": 1.2
+    },
+    {
+      "id": "PACK",
+      "w": 3.0,
+      "h": 2.0,
+      "color": "#e07a5f",
+      "height": 1.2
+    }
+  ],
+  "machines": [
+    {
+      "id": "CUT-1",
+      "type": "CUT",
+      "x": 7.0,
+      "y": 13.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "tri",
+        "a": 3.0,
+        "b": 4.0,
+        "c": 6.0
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": null
+    },
+    {
+      "id": "SEW-1",
+      "type": "SEW",
+      "x": 14.0,
+      "y": 15.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "normal",
+        "a": 2.4,
+        "b": 0.4,
+        "c": null
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": null
+    },
+    {
+      "id": "SEW-2",
+      "type": "SEW",
+      "x": 14.0,
+      "y": 10.5,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "normal",
+        "a": 2.4,
+        "b": 0.4,
+        "c": null
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": null
+    },
+    {
+      "id": "PRINT-1",
+      "type": "PRINT",
+      "x": 10.0,
+      "y": 5.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "const",
+        "a": 2.0,
+        "b": null,
+        "c": null
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": null
+    },
+    {
+      "id": "PACK-1",
+      "type": "PACK",
+      "x": 26.0,
+      "y": 9.0,
+      "rotation": 0.0,
+      "process_time": {},
+      "default_time": {
+        "kind": "tri",
+        "a": 4.0,
+        "b": 5.0,
+        "c": 7.0
+      },
+      "setup_time": null,
+      "mtbf": null,
+      "mttr": null,
+      "capacity": 1,
+      "queue_capacity": null
+    }
+  ],
+  "buffers": [],
+  "workers": [
+    {
+      "id": "OP",
+      "skill": "sewing",
+      "count": 2,
+      "speed": 60.0,
+      "home_x": 17.0,
+      "home_y": 13.0
+    }
+  ],
+  "products": [
+    {
+      "id": "FABRIC",
+      "routing": [],
+      "color": "#90a4ae",
+      "components": {},
+      "output_qty": 1,
+      "kit_buffer": null
+    },
+    {
+      "id": "PANEL",
+      "routing": [
+        {
+          "machine_type": "CUT",
+          "skill": null
+        },
+        {
+          "machine_type": "SEW",
+          "skill": "sewing"
+        }
+      ],
+      "color": "#f2a541",
+      "components": {
+        "FABRIC": 1
+      },
+      "output_qty": 6,
+      "kit_buffer": null
+    },
+    {
+      "id": "LABEL",
+      "routing": [
+        {
+          "machine_type": "PRINT",
+          "skill": null
+        }
+      ],
+      "color": "#e91e63",
+      "components": {},
+      "output_qty": 1,
+      "kit_buffer": null
+    },
+    {
+      "id": "CARTON",
+      "routing": [],
+      "color": "#a1887f",
+      "components": {},
+      "output_qty": 1,
+      "kit_buffer": null
+    },
+    {
+      "id": "PACK6",
+      "routing": [
+        {
+          "machine_type": "PACK",
+          "skill": null
+        }
+      ],
+      "color": "#00acc1",
+      "components": {
+        "PANEL": 6,
+        "LABEL": 1,
+        "CARTON": 1
+      },
+      "output_qty": 1,
+      "kit_buffer": 2
+    }
+  ],
+  "arrivals": [
+    {
+      "product": "FABRIC",
+      "interarrival": {
+        "kind": "tri",
+        "a": 8.0,
+        "b": 9.0,
+        "c": 10.0
+      },
+      "quantity": null,
+      "source_x": 1.0,
+      "source_y": 13.0
+    },
+    {
+      "product": "LABEL",
+      "interarrival": {
+        "kind": "exp",
+        "a": 8.0,
+        "b": null,
+        "c": null
+      },
+      "quantity": null,
+      "source_x": 1.0,
+      "source_y": 5.0
+    },
+    {
+      "product": "CARTON",
+      "interarrival": {
+        "kind": "const",
+        "a": 9.0,
+        "b": null,
+        "c": null
+      },
+      "quantity": null,
+      "source_x": 1.0,
+      "source_y": 2.0
+    }
+  ],
+  "run": {
+    "horizon": 480.0,
+    "warmup": 30.0,
+    "seed": 42,
+    "replications": 1,
+    "part_speed": 30.0,
+    "sink_x": 35.0,
+    "sink_y": 9.0
+  }
+}
