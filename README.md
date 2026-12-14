@@ -66,5 +66,9 @@ Green = busy, grey = idle; people are drawn with hard hats, parts as small boxes
 - Kits are not matched to orders: any parts of the right type form a kit.
 - No built-in optimisation; use parameter sweeps.
 
+## Acknowledgements
+Parts of the code and documentation were developed with the assistance of
+Claude (Anthropic), an AI coding assistant.
+
 ## License
 GNU Affero General Public License v3.0 (see `LICENSE`).
